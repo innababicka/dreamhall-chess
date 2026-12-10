@@ -3,13 +3,16 @@ import { Chess, Move, Square } from 'chess.js';
 import {
   BookOpen,
   Camera,
+  Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Copy,
   Eye,
   EyeOff,
   Film,
+  Globe,
   Grid,
   Lightbulb,
   List,
@@ -31,7 +34,15 @@ import {
   Difficulty,
 } from './engine/chessAI';
 import { crystalSound } from './audio/crystalSound';
-import { BilingualText, Lang, t, UI_TEXT } from './i18n/translations';
+import {
+  BilingualText,
+  detectBrowserLang,
+  Lang,
+  LANGUAGES,
+  SUPPORTED_LANGS,
+  t,
+  UI_TEXT,
+} from './i18n/translations';
 
 type AppMode = 'learn' | 'play' | 'demo';
 type DemoPreset = 'fork' | 'fullset';
@@ -166,8 +177,14 @@ function findKingSquare(game: Chess, color: 'w' | 'b'): string | null {
 export default function App() {
   const saved = useMemo(() => loadSavedState(), []);
 
-  // Persistent personal preferences
-  const [lang, setLang] = useState<Lang>(saved.lang ?? 'uk');
+  // Persistent personal preferences (auto-detect browser language on first visit)
+  const initialLang: Lang =
+    saved.lang && SUPPORTED_LANGS.includes(saved.lang)
+      ? saved.lang
+      : detectBrowserLang();
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
   const [mode, setMode] = useState<AppMode>(saved.mode ?? 'learn');
   const [showCoords, setShowCoords] = useState<boolean>(saved.showCoords ?? true);
   const [soundOn, setSoundOn] = useState<boolean>(saved.soundOn ?? true);
@@ -226,6 +243,30 @@ export default function App() {
   useEffect(() => {
     crystalSound.enabled = soundOn;
   }, [soundOn]);
+
+  // Sync HTML document language attribute
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  // Close language dropdown on outside click or Escape
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handlePointer = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLangMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [langMenuOpen]);
 
   // Persist personal progress (never save Demo mode into personal progress)
   useEffect(() => {
@@ -617,14 +658,17 @@ export default function App() {
       mode === 'learn'
         ? `${t(currentLesson.title, lang)} (FEN: ${activeFen})`
         : `Free Play — Moves: ${playHistory.join(' ') || 'Start'} | FEN: ${activeFen}`;
-    const prompt =
-      lang === 'uk'
-        ? `Розбери зі мною цю шахову позицію: ${label}`
-        : lang === 'cs'
-        ? `Rozeber se mnou tuto šachovou pozici: ${label}`
-        : `Let's discuss this chess position: ${label}`;
+    const chatLead: Record<Lang, string> = {
+      en: `Let's discuss this chess position: ${label}`,
+      uk: `Розбери зі мною цю шахову позицію: ${label}`,
+      cs: `Rozeber se mnou tuto šachovou pozici: ${label}`,
+      de: `Lass uns diese Schachstellung analysieren: ${label}`,
+      pl: `Omów ze mną tę pozycję szachową: ${label}`,
+      es: `Analicemos esta posición de ajedrez: ${label}`,
+      fr: `Analysons cette position d'échecs : ${label}`,
+    };
     try {
-      await navigator.clipboard.writeText(prompt);
+      await navigator.clipboard.writeText(chatLead[lang]);
     } catch {
       // fallback ignored
     }
@@ -790,25 +834,42 @@ export default function App() {
               {soundOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
             </button>
 
-            <div className="lang-switch" role="group" aria-label="Language">
+            <div className="lang-dropdown" ref={langMenuRef}>
               <button
-                className={`lang-btn ${lang === 'uk' ? 'active' : ''}`}
-                onClick={() => setLang('uk')}
+                className={`icon-pill lang-trigger ${langMenuOpen ? 'active' : ''}`}
+                onClick={() => setLangMenuOpen((v) => !v)}
+                aria-haspopup="listbox"
+                aria-expanded={langMenuOpen}
               >
-                UA
+                <Globe size={13} />
+                <span className="lang-trigger-code">
+                  {LANGUAGES.find((l) => l.code === lang)?.short ?? 'EN'}
+                </span>
+                <ChevronDown size={13} />
               </button>
-              <button
-                className={`lang-btn ${lang === 'cs' ? 'active' : ''}`}
-                onClick={() => setLang('cs')}
-              >
-                CZ
-              </button>
-              <button
-                className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
-                onClick={() => setLang('en')}
-              >
-                EN
-              </button>
+
+              {langMenuOpen && (
+                <div className="lang-menu" role="listbox" aria-label="Language">
+                  {LANGUAGES.map((item) => (
+                    <button
+                      key={item.code}
+                      role="option"
+                      aria-selected={lang === item.code}
+                      className={`lang-option ${lang === item.code ? 'active' : ''}`}
+                      onClick={() => {
+                        setLang(item.code);
+                        setLangMenuOpen(false);
+                      }}
+                    >
+                      <span className="lang-option-left">
+                        <span className="lang-option-code">{item.short}</span>
+                        <span className="lang-option-name">{item.native}</span>
+                      </span>
+                      {lang === item.code && <Check size={13} color="#dfc28a" />}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </header>
@@ -829,19 +890,7 @@ export default function App() {
             <>
               <div className="cinema-badge">
                 <h2>
-                  {lang === 'uk' ? (
-                    <>
-                      Кришталеві шахи <em>в реальному 3D.</em>
-                    </>
-                  ) : lang === 'cs' ? (
-                    <>
-                      Křišťálové šachy <em>ve skutečném 3D.</em>
-                    </>
-                  ) : (
-                    <>
-                      I always wanted <em>to learn chess.</em>
-                    </>
-                  )}
+                  <em>{t(UI_TEXT.cinemaTagline, lang)}</em>
                 </h2>
                 <p>DREAMHALL CHESS · CRYSTAL EDITION</p>
               </div>
@@ -1002,11 +1051,10 @@ export default function App() {
                             {hintLevel === 1
                               ? t(activeStep.hint1, lang)
                               : hintLevel === 2
-                              ? lang === 'uk'
-                                ? `Зверни увагу на підсвічену фігуру (${activeStep.hintPiece}) — натисни на неї на дошці.`
-                                : lang === 'cs'
-                                ? `Zaměř se na zvýrazněnou figuru (${activeStep.hintPiece}) — klepni na ni na šachovnici.`
-                                : `Focus on the highlighted piece (${activeStep.hintPiece}) — tap it on the board.`
+                              ? t(UI_TEXT.hintFocusPiece, lang).replace(
+                                  '{sq}',
+                                  activeStep.hintPiece
+                                )
                               : t(activeStep.hint3, lang)}
                           </p>
                         </div>

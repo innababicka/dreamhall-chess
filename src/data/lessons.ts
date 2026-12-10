@@ -1,4 +1,40 @@
 import type { LocalizedText } from '../i18n/translations';
+import { LESSONS_DE } from './locales/de';
+import { LESSONS_PL } from './locales/pl';
+import { LESSONS_ES } from './locales/es';
+import { LESSONS_FR } from './locales/fr';
+
+interface CoreText {
+  uk: string;
+  cs: string;
+  en: string;
+}
+
+interface RawLessonStep {
+  acceptedMoves: string[];
+  replyMove?: string;
+  prompt: CoreText;
+  hint1: CoreText;
+  hintPiece: string;
+  hintArrow: { from: string; to: string };
+  hint3: CoreText;
+  highlights?: { square: string; tone: 'gold' | 'threat' | 'goal' }[];
+  wrongMoveFeedback: CoreText;
+  successFeedback: CoreText;
+}
+
+interface RawLesson {
+  id: string;
+  stage: 'pieces' | 'goal' | 'tactics';
+  number: number;
+  title: CoreText;
+  subtitle: CoreText;
+  intro: CoreText;
+  fen: string;
+  focusSquare?: string;
+  steps: RawLessonStep[];
+  completionSummary: CoreText;
+}
 
 export interface LessonStep {
   acceptedMoves: string[];
@@ -26,7 +62,7 @@ export interface Lesson {
   completionSummary: LocalizedText;
 }
 
-export const LESSONS: Lesson[] = [
+const RAW_LESSONS: RawLesson[] = [
   {
     id: 'meet-king',
     stage: 'pieces',
@@ -1218,3 +1254,69 @@ export const LESSONS: Lesson[] = [
     },
   },
 ];
+
+function mergeText(
+  core: CoreText,
+  de: string,
+  pl: string,
+  es: string,
+  fr: string
+): LocalizedText {
+  return {
+    en: core.en,
+    uk: core.uk,
+    cs: core.cs,
+    de,
+    pl,
+    es,
+    fr,
+  };
+}
+
+export const LESSONS: Lesson[] = RAW_LESSONS.map((raw) => {
+  const de = LESSONS_DE[raw.id];
+  const pl = LESSONS_PL[raw.id];
+  const es = LESSONS_ES[raw.id];
+  const fr = LESSONS_FR[raw.id];
+  return {
+    id: raw.id,
+    stage: raw.stage,
+    number: raw.number,
+    fen: raw.fen,
+    focusSquare: raw.focusSquare,
+    title: mergeText(raw.title, de.title, pl.title, es.title, fr.title),
+    subtitle: mergeText(raw.subtitle, de.subtitle, pl.subtitle, es.subtitle, fr.subtitle),
+    intro: mergeText(raw.intro, de.intro, pl.intro, es.intro, fr.intro),
+    completionSummary: mergeText(
+      raw.completionSummary,
+      de.completionSummary,
+      pl.completionSummary,
+      es.completionSummary,
+      fr.completionSummary
+    ),
+    steps: raw.steps.map((s, idx) => ({
+      acceptedMoves: s.acceptedMoves,
+      replyMove: s.replyMove,
+      hintPiece: s.hintPiece,
+      hintArrow: s.hintArrow,
+      highlights: s.highlights,
+      prompt: mergeText(s.prompt, de.steps[idx].prompt, pl.steps[idx].prompt, es.steps[idx].prompt, fr.steps[idx].prompt),
+      hint1: mergeText(s.hint1, de.steps[idx].hint1, pl.steps[idx].hint1, es.steps[idx].hint1, fr.steps[idx].hint1),
+      hint3: mergeText(s.hint3, de.steps[idx].hint3, pl.steps[idx].hint3, es.steps[idx].hint3, fr.steps[idx].hint3),
+      wrongMoveFeedback: mergeText(
+        s.wrongMoveFeedback,
+        de.steps[idx].wrongMoveFeedback,
+        pl.steps[idx].wrongMoveFeedback,
+        es.steps[idx].wrongMoveFeedback,
+        fr.steps[idx].wrongMoveFeedback
+      ),
+      successFeedback: mergeText(
+        s.successFeedback,
+        de.steps[idx].successFeedback,
+        pl.steps[idx].successFeedback,
+        es.steps[idx].successFeedback,
+        fr.steps[idx].successFeedback
+      ),
+    })),
+  };
+});

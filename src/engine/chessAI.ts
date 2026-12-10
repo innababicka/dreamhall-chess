@@ -250,45 +250,79 @@ export function analyzePositionForPlayer(fen: string, lastAIMove: Move | null): 
   let suggestedMove: CoachInsight['suggestedMove'];
   if (best) {
     const pName = pieceName(best.piece);
-    let reasonUk = `Пересунь ${pName.uk.toLowerCase()} на ${best.to} — це покращує твою позицію.`;
-    let reasonCs = `Přesuň figuru (${pName.cs}) na pole ${best.to} — zlepšíš tím svou pozici.`;
-    let reasonEn = `Move your ${pName.en} to ${best.to} to improve your position.`;
+    let reason: LocalizedText = {
+      en: `Move your ${pName.en} to ${best.to} to improve your position.`,
+      uk: `Пересунь ${pName.uk.toLowerCase()} на ${best.to} — це покращує твою позицію.`,
+      cs: `Přesuň figuru (${pName.cs}) na pole ${best.to} — zlepšíš tím svou pozici.`,
+      de: `Ziehe deinen ${pName.de} nach ${best.to}, um deine Stellung zu verbessern.`,
+      pl: `Przesuń figurę (${pName.pl}) na pole ${best.to}, aby poprawić swoją pozycję.`,
+      es: `Mueve tu ${pName.es} a ${best.to} para mejorar tu posición.`,
+      fr: `Déplace ton ${pName.fr} en ${best.to} pour améliorer ta position.`,
+    };
     if (best.captured) {
       const capName = pieceName(best.captured);
-      reasonUk = `Забери чорну фігуру (${capName.uk.toLowerCase()}) на ${best.to} своїм ${pName.uk.toLowerCase()}!`;
-      reasonCs = `Seber černou figuru (${capName.cs}) na poli ${best.to} pomocí: ${pName.cs}!`;
-      reasonEn = `Capture Black's ${capName.en} on ${best.to} with your ${pName.en}!`;
+      reason = {
+        en: `Capture Black's ${capName.en} on ${best.to} with your ${pName.en}!`,
+        uk: `Забери чорну фігуру (${capName.uk.toLowerCase()}) на ${best.to} своїм ${pName.uk.toLowerCase()}!`,
+        cs: `Seber černou figuru (${capName.cs}) na poli ${best.to} pomocí: ${pName.cs}!`,
+        de: `Schlage den schwarzen ${capName.de} auf ${best.to} mit deinem ${pName.de}!`,
+        pl: `Zbij czarną figurę (${capName.pl}) na polu ${best.to} za pomocą: ${pName.pl}!`,
+        es: `¡Captura el ${capName.es} negro en ${best.to} con tu ${pName.es}!`,
+        fr: `Capture la pièce noire (${capName.fr}) en ${best.to} avec ton ${pName.fr} !`,
+      };
     } else if (best.san.includes('+')) {
-      reasonUk = `Оголоси шах ходом ${pName.uk.toLowerCase()} на ${best.to}!`;
-      reasonCs = `Dej šach tahem (${pName.cs}) na pole ${best.to}!`;
-      reasonEn = `Give check with your ${pName.en} on ${best.to}!`;
+      reason = {
+        en: `Give check with your ${pName.en} on ${best.to}!`,
+        uk: `Оголоси шах ходом ${pName.uk.toLowerCase()} на ${best.to}!`,
+        cs: `Dej šach tahem (${pName.cs}) na pole ${best.to}!`,
+        de: `Gib Schach mit deinem ${pName.de} auf ${best.to}!`,
+        pl: `Daj szacha ruchem (${pName.pl}) na pole ${best.to}!`,
+        es: `¡Da jaque con tu ${pName.es} en ${best.to}!`,
+        fr: `Fais échec avec ton ${pName.fr} en ${best.to} !`,
+      };
     } else if (best.san === 'O-O' || best.san === 'O-O-O') {
-      reasonUk = `Зроби рокіровку — сховай Короля в безпеку і активуй Туру!`;
-      reasonCs = `Udělej rošádu — ukryj Krále do bezpečí a zapoj Věž do hry!`;
-      reasonEn = `Castle now — tuck your King into safety and activate your Rook!`;
+      reason = {
+        en: `Castle now — tuck your King into safety and activate your Rook!`,
+        uk: `Зроби рокіровку — сховай Короля в безпеку і активуй Туру!`,
+        cs: `Udělej rošádu — ukryj Krále do bezpečí a zapoj Věž do hry!`,
+        de: `Rochiere jetzt — bring deinen König in Sicherheit und aktiviere den Turm!`,
+        pl: `Zrób roszadę — schowaj Króla w bezpiecznym miejscu i aktywuj Wieżę!`,
+        es: `¡Enroca ahora: protege a tu Rey y activa la Torre!`,
+        fr: `Fais le roque maintenant : mets ton Roi à l’abri et active ta Tour !`,
+      };
     } else if (['e4', 'd4', 'e5', 'd5', 'f3', 'c3'].includes(best.to)) {
-      reasonUk = `Виведи ${pName.uk.toLowerCase()} на ${best.to}, щоб контролювати центр дошки.`;
-      reasonCs = `Vyviň figuru (${pName.cs}) na ${best.to}, abys ovládla střed šachovnice.`;
-      reasonEn = `Bring your ${pName.en} to ${best.to} to control the center.`;
+      reason = {
+        en: `Bring your ${pName.en} to ${best.to} to control the center.`,
+        uk: `Виведи ${pName.uk.toLowerCase()} на ${best.to}, щоб контролювати центр дошки.`,
+        cs: `Vyviň figuru (${pName.cs}) na ${best.to}, abys ovládla střed šachovnice.`,
+        de: `Ziehe deinen ${pName.de} nach ${best.to}, um das Zentrum zu kontrollieren.`,
+        pl: `Wyprowadź figurę (${pName.pl}) na ${best.to}, aby kontrolować centrum.`,
+        es: `Lleva tu ${pName.es} a ${best.to} para controlar el centro.`,
+        fr: `Développe ton ${pName.fr} en ${best.to} pour contrôler le centre.`,
+      };
     }
-    suggestedMove = {
-      from: best.from,
-      to: best.to,
-      reason: { uk: reasonUk, cs: reasonCs, en: reasonEn },
-    };
+    suggestedMove = { from: best.from, to: best.to, reason };
   }
 
   if (game.inCheck()) {
     return {
       headline: {
+        en: 'Your King is in CHECK!',
         uk: 'Твоєму Королю ШАХ!',
         cs: 'Tvůj Král je v ŠACHU!',
-        en: 'Your King is in CHECK!',
+        de: 'Dein König steht im SCHACH!',
+        pl: 'Twój Król ma SZACHA!',
+        es: '¡Tu Rey está en JAQUE!',
+        fr: 'Ton Roi est en ÉCHEC !',
       },
       detail: {
+        en: 'Black is attacking your King. Move to safety, block the attack, or capture the attacker right now.',
         uk: 'Чорні атакують твого Короля. Потрібно негайно відійти в безпеку, перекрити лінію удару або побити нападника.',
         cs: 'Černý útočí na tvého Krále. Musíš hned ustoupit do bezpečí, zakrýt útok nebo útočníka sebrat.',
-        en: 'Black is attacking your King. Move to safety, block the attack, or capture the attacker right now.',
+        de: 'Schwarz greift deinen König an. Ziehe in Sicherheit, blocke den Angriff oder schlage die angreifende Figur.',
+        pl: 'Czarne atakują Twojego Króla. Ucieknij w bezpieczne miejsce, zasłoń atak albo zbij atakującą figurę.',
+        es: 'Las negras atacan a tu Rey. Muévete a un lugar seguro, bloquea el ataque o captura al atacante.',
+        fr: 'Les Noirs attaquent ton Roi. Mets-le à l’abri, bloque l’attaque ou capture l’attaquant tout de suite.',
       },
       threatSquares,
       suggestedMove,
@@ -299,25 +333,25 @@ export function analyzePositionForPlayer(fen: string, lastAIMove: Move | null): 
   if (hanging) {
     threatSquares.push(hanging.square);
     const pn = pieceName(hanging.type);
-    const moveNoteUk = lastAIMove
-      ? `Чорні пішли ${pieceName(lastAIMove.piece).uk.toLowerCase()} на ${lastAIMove.to}. `
-      : '';
-    const moveNoteCs = lastAIMove
-      ? `Černý zahrál ${pieceName(lastAIMove.piece).cs} na ${lastAIMove.to}. `
-      : '';
-    const moveNoteEn = lastAIMove
-      ? `Black moved their ${pieceName(lastAIMove.piece).en} to ${lastAIMove.to}. `
-      : '';
+    const aiP = lastAIMove ? pieceName(lastAIMove.piece) : null;
     return {
       headline: {
+        en: `Watch out: ${pn.en} on ${hanging.square} is undefended!`,
         uk: `Обережно: ${pn.uk} на ${hanging.square} без захисту!`,
         cs: `Pozor: ${pn.cs} na ${hanging.square} není krytý!`,
-        en: `Watch out: ${pn.en} on ${hanging.square} is undefended!`,
+        de: `Achtung: ${pn.de} auf ${hanging.square} ist ungedeckt!`,
+        pl: `Uwaga: ${pn.pl} na ${hanging.square} jest bez obrony!`,
+        es: `¡Cuidado: tu ${pn.es} en ${hanging.square} está indefenso!`,
+        fr: `Attention : ton ${pn.fr} en ${hanging.square} n’est pas défendu !`,
       },
       detail: {
-        uk: `${moveNoteUk}Твій ${pn.uk.toLowerCase()} на ${hanging.square} зараз під ударом і ніким не прикритий. Відведи його або захисти іншою фігурою!`,
-        cs: `${moveNoteCs}Tvá figura (${pn.cs}) na ${hanging.square} je pod útokem a bez ochrany. Ustoupíš s ní, nebo ji pokryješ?`,
-        en: `${moveNoteEn}Your ${pn.en} on ${hanging.square} is under attack with no defender. Move it away or defend it!`,
+        en: `${aiP && lastAIMove ? `Black moved their ${aiP.en} to ${lastAIMove.to}. ` : ''}Your ${pn.en} on ${hanging.square} is under attack with no defender. Move it away or defend it!`,
+        uk: `${aiP && lastAIMove ? `Чорні пішли ${aiP.uk.toLowerCase()} на ${lastAIMove.to}. ` : ''}Твій ${pn.uk.toLowerCase()} на ${hanging.square} зараз під ударом і ніким не прикритий. Відведи його або захисти!`,
+        cs: `${aiP && lastAIMove ? `Černý zahrál ${aiP.cs} na ${lastAIMove.to}. ` : ''}Tvá figura (${pn.cs}) na ${hanging.square} je pod útokem a bez ochrany. Ustoupíš s ní, nebo ji pokryješ?`,
+        de: `${aiP && lastAIMove ? `Schwarz zog ${aiP.de} nach ${lastAIMove.to}. ` : ''}Dein ${pn.de} auf ${hanging.square} ist angegriffen und ungedeckt. Ziehe ihn weg oder decke ihn!`,
+        pl: `${aiP && lastAIMove ? `Czarne zagrały ${aiP.pl} na ${lastAIMove.to}. ` : ''}Twoja figura (${pn.pl}) na ${hanging.square} jest atakowana i niebroniona. Odejdź nią albo ją zasłoń!`,
+        es: `${aiP && lastAIMove ? `Negras movieron ${aiP.es} a ${lastAIMove.to}. ` : ''}Tu ${pn.es} en ${hanging.square} está atacado y sin defensa. ¡Muévelo o defiéndelo!`,
+        fr: `${aiP && lastAIMove ? `Les Noirs ont joué ${aiP.fr} en ${lastAIMove.to}. ` : ''}Ton ${pn.fr} en ${hanging.square} est attaqué sans défenseur. Déplace-le ou protège-le !`,
       },
       threatSquares,
       suggestedMove,
@@ -330,14 +364,22 @@ export function analyzePositionForPlayer(fen: string, lastAIMove: Move | null): 
       const lost = pieceName(lastAIMove.captured);
       return {
         headline: {
+          en: `Black captured your ${lost.en} on ${lastAIMove.to}`,
           uk: `Чорні забрали твого ${lost.uk.toLowerCase()} на ${lastAIMove.to}`,
           cs: `Černý sebral tvou figuru (${lost.cs}) na ${lastAIMove.to}`,
-          en: `Black captured your ${lost.en} on ${lastAIMove.to}`,
+          de: `Schwarz schlägt deinen ${lost.de} auf ${lastAIMove.to}`,
+          pl: `Czarne zbiły Twoją figurę (${lost.pl}) na ${lastAIMove.to}`,
+          es: `Las negras capturaron tu ${lost.es} en ${lastAIMove.to}`,
+          fr: `Les Noirs ont capturé ton ${lost.fr} en ${lastAIMove.to}`,
         },
         detail: {
-          uk: `Перевір, чи можеш ти відіграти фігуру у відповідь, або продовжуй атакувати центр.`,
-          cs: `Podívej se, jestli můžeš bezpečně vzít zpět, nebo dál rozvíjej své figury do středu.`,
-          en: `Check if you can recapture safely, or keep developing your active pieces.`,
+          en: 'Check if you can recapture safely, or keep developing your active pieces.',
+          uk: 'Перевір, чи можеш ти відіграти фігуру у відповідь, або продовжуй атакувати центр.',
+          cs: 'Podívej se, jestli můžeš bezpečně vzít zpět, nebo dál rozvíjej své figury do středu.',
+          de: 'Prüfe, ob du sicher zurückschlagen kannst, oder entwickle deine Figuren weiter.',
+          pl: 'Sprawdź, czy możesz bezpiecznie odbić figurę, albo dalej rozwijaj figury w centrum.',
+          es: 'Comprueba si puedes recapturar con seguridad o sigue desarrollando tus piezas.',
+          fr: 'Vérifie si tu peux reprendre en toute sécurité, ou continue de développer tes pièces.',
         },
         threatSquares: [lastAIMove.to],
         suggestedMove,
@@ -346,14 +388,22 @@ export function analyzePositionForPlayer(fen: string, lastAIMove: Move | null): 
 
     return {
       headline: {
+        en: `Black played: ${aiPiece.en} → ${lastAIMove.to}`,
         uk: `Чорні зіграли: ${aiPiece.uk} → ${lastAIMove.to}`,
         cs: `Černý zahrál: ${aiPiece.cs} → ${lastAIMove.to}`,
-        en: `Black played: ${aiPiece.en} → ${lastAIMove.to}`,
+        de: `Schwarz spielte: ${aiPiece.de} → ${lastAIMove.to}`,
+        pl: `Czarne zagrały: ${aiPiece.pl} → ${lastAIMove.to}`,
+        es: `Negras jugaron: ${aiPiece.es} → ${lastAIMove.to}`,
+        fr: `Les Noirs ont joué : ${aiPiece.fr} → ${lastAIMove.to}`,
       },
       detail: {
-        uk: `Твій хід! Подумай: чи всі твої фігури в безпеці, чи є беззахисна фігура суперника, або яку фігуру варто вивести в центр?`,
-        cs: `Jsi na tahu! Zkontroluj, zda jsou tvé figury v bezpečí, jestli soupeř něco nenechal nekryté, nebo kterou figuru zapojit do středu.`,
-        en: `Your turn! Ask yourself: are your pieces safe, is any enemy piece undefended, or which piece wants to join the center?`,
+        en: 'Your turn! Ask yourself: are your pieces safe, is any enemy piece undefended, or which piece wants to join the center?',
+        uk: 'Твій хід! Подумай: чи всі твої фігури в безпеці, чи є беззахисна фігура суперника, або яку фігуру варто вивести в центр?',
+        cs: 'Jsi na tahu! Zkontroluj, zda jsou tvé figury v bezpečí, jestli soupeř něco nenechal nekryté, nebo kterou figuru zapojit do středu.',
+        de: 'Du bist dran! Sind alle deine Figuren sicher, steht eine gegnerische Figur ungedeckt oder welche Figur will ins Zentrum?',
+        pl: 'Twój ruch! Sprawdź, czy wszystkie Twoje figury są bezpieczne, czy rywal nie zostawił figury bez obrony lub którą warto wyprowadzić do centrum.',
+        es: '¡Tu turno! Pregúntate: ¿están seguras tus piezas, hay alguna pieza rival indefensa o qué pieza quiere entrar al centro?',
+        fr: 'À toi ! Vérifie si tes pièces sont en sécurité, si une pièce adverse est sans défense, ou quelle pièce développer au centre.',
       },
       threatSquares,
       suggestedMove,
@@ -362,14 +412,22 @@ export function analyzePositionForPlayer(fen: string, lastAIMove: Move | null): 
 
   return {
     headline: {
+      en: 'Your turn — open with confidence!',
       uk: 'Твій хід — починай сміливо!',
       cs: 'Jsi na tahu — začni směle!',
-      en: 'Your turn — open with confidence!',
+      de: 'Dein Zug — starte mutig!',
+      pl: 'Twój ruch — zacznij śmiało!',
+      es: '¡Tu turno — abre con confianza!',
+      fr: 'À toi — commence avec confiance !',
     },
     detail: {
+      en: 'Remember the 3 golden rules: claim the center, develop Knights & Bishops, and keep your King safe.',
       uk: 'Згадай 3 золоті правила: займи центр пішаком, виводь Конів і Слонів, і тримай Короля в безпеці.',
       cs: 'Vzpomeň si na 3 zlatá pravidla: obsadit střed pěšcem, vyvinout Jezdce a Střelce a chránit Krále.',
-      en: 'Remember the 3 golden rules: claim the center, develop Knights & Bishops, and keep your King safe.',
+      de: 'Denk an die 3 goldenen Regeln: Zentrum besetzen, Springer & Läufer entwickeln und den König schützen.',
+      pl: 'Pamiętaj o 3 złotych zasadach: zajmij centrum, wyprowadź Skoczki i Gońce, i chroń Króla.',
+      es: 'Recuerda las 3 reglas de oro: domina el centro, desarrolla Caballos y Alfiles, y protege a tu Rey.',
+      fr: 'Souviens-toi des 3 règles d’or : prends le centre, développe Cavaliers et Fous, et mets ton Roi à l’abri.',
     },
     threatSquares,
     suggestedMove,
