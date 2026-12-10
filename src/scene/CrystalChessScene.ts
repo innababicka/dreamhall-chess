@@ -140,10 +140,11 @@ export class CrystalChessScene {
     const envMap = createCrystalStudioEnvironment(this.renderer);
     this.scene.environment = envMap;
 
-    // Camera
+    // Camera (automatically pulls back slightly on narrow mobile screens so the full 8x8 board fits cleanly)
     const aspect = (container.clientWidth || 900) / (container.clientHeight || 700);
+    const mobileScale = aspect < 1.05 ? Math.min(1.42, 1.08 / Math.max(aspect, 0.7)) : 1.0;
     this.camera = new THREE.PerspectiveCamera(36, aspect, 0.1, 100);
-    this.camera.position.set(0, 13.1, 13.1);
+    this.camera.position.set(0, 13.1 * mobileScale, 13.1 * mobileScale);
 
     // Controls
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -152,7 +153,7 @@ export class CrystalChessScene {
     this.controls.maxPolarAngle = Math.PI / 2 - 0.11;
     this.controls.minPolarAngle = 0.12;
     this.controls.minDistance = 4.2;
-    this.controls.maxDistance = 23.0;
+    this.controls.maxDistance = 26.0;
     this.controls.target.set(0, 0.05, 0.3);
     this.controls.enablePan = false;
 
@@ -757,14 +758,16 @@ export class CrystalChessScene {
 
   public setCameraPreset(preset: CameraPreset) {
     this.cinemaOrbit = preset === 'cinema';
+    const aspect = this.camera.aspect || 1.25;
+    const mobileScale = aspect < 1.05 ? Math.min(1.42, 1.08 / Math.max(aspect, 0.7)) : 1.0;
     if (preset === 'play') {
-      this.cameraTargetPos = new THREE.Vector3(0, 13.1, 13.1);
+      this.cameraTargetPos = new THREE.Vector3(0, 13.1 * mobileScale, 13.1 * mobileScale);
       this.cameraTargetLook = new THREE.Vector3(0, 0.05, 0.3);
     } else if (preset === 'closeup') {
-      this.cameraTargetPos = new THREE.Vector3(6.4, 4.1, 7.4);
+      this.cameraTargetPos = new THREE.Vector3(6.4 * mobileScale, 4.1 * mobileScale, 7.4 * mobileScale);
       this.cameraTargetLook = new THREE.Vector3(0, 0.4, 0.0);
     } else if (preset === 'top') {
-      this.cameraTargetPos = new THREE.Vector3(0, 17.6, 1.5);
+      this.cameraTargetPos = new THREE.Vector3(0, 17.6 * mobileScale, 1.5);
       this.cameraTargetLook = new THREE.Vector3(0, 0, 0.1);
     } else if (preset === 'cinema') {
       this.cameraTargetPos = null;
@@ -844,9 +847,14 @@ export class CrystalChessScene {
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
     if (!width || !height) return;
+    const prevAspect = this.camera.aspect;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
+    // Re-fit play framing automatically when crossing desktop <-> mobile aspect ratios
+    if ((prevAspect >= 1.05 && this.camera.aspect < 1.05) || (prevAspect < 1.05 && this.camera.aspect >= 1.05)) {
+      this.setCameraPreset('play');
+    }
   }
 
   private animate = () => {
