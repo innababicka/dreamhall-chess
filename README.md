@@ -28,4 +28,4 @@ On macOS, you can also build once (`npm run build`) and double-click `Play DREAM
 
 The source code is open source under the [MIT License](LICENSE).
 
-*Friendly note:* **DREAMHALL** is a registered trademark in the European Union and the United States. The MIT License applies to the source code only and does not grant permission to use the DREAMHALL name or branding.
+*Friendly note:* **DREAMHALL** is a registered trademark. The MIT License applies to the source code only and does not grant permission to use the DREAMHALL name or branding.
