@@ -916,16 +916,305 @@ export const LESSONS: Lesson[] = [
           en: 'Try bringing out a Knight (g1→f3 or b1→c3) — Knights love active center squares early!',
         },
         successFeedback: {
-          uk: 'Вітаю!! Ти пройшла увесь курс молодого шахіста! Тепер перемикайся у «Гра з AI» і зіграй свою першу справжню партію!',
-          cs: 'Gratuluju!! Dokončila jsi celou šachovou akademii! Přepni se na „Hra s AI“ a rozehraj svou první skutečnou partii!',
-          en: 'Congratulations!! You completed the entire beginner academy! Switch to “Play vs AI” to play your first real game!',
+          uk: 'Чудово! Ти освоїла золоті правила старту. Залишилися останні 4 фінальні уроки з особливими прийомами!',
+          cs: 'Skvělé! Zlatá pravidla zahájení máš v malíku. Zbývají už jen 4 závěrečné lekce se speciálními tahy a taktikou!',
+          en: 'Lovely! You mastered the golden opening rules. Just 4 final lessons left covering special rules and key tactics!',
         },
       },
     ],
     completionSummary: {
-      uk: 'Ти готова до справжньої партії! У режимі «Гра з AI» я буду підказувати українською на кожному кроці, а рівень «Лагідний» дозволить тобі відчути першу чесну перемогу.',
-      cs: 'Jsi připravená na skutečnou partii! V režimu „Hra s AI“ ti budu radit česky u každého tahu a úroveň „Jemný“ ti dá šanci na první poctivou výhru.',
-      en: 'You are ready for a real game! In “Play vs AI”, I will coach every turn in real time, and Gentle mode lets you experience your first genuine win.',
+      uk: 'Ти вже знаєш, як впевнено починати будь-яку партію. Далі — особливий королівський хід: Рокіровка!',
+      cs: 'Teď už víš, jak sebevědomě zahájit každou partii. Další na řadě: speciální královský tah zvaný Rošáda!',
+      en: 'You now know how to open any game with confidence. Next up: a special royal move called Castling!',
+    },
+  },
+
+  {
+    id: 'castling',
+    stage: 'tactics',
+    number: 14,
+    title: {
+      uk: 'Рокіровка — подвійний хід захисту',
+      cs: 'Rošáda — dvojitý obranný tah',
+      en: 'Castling — Hide Your King Fast',
+    },
+    subtitle: {
+      uk: 'Єдиний хід у шахах, де рухаються одразу Король і Тура',
+      cs: 'Jediný tah v šachu, kdy se pohnou Král i Věž najednou',
+      en: 'The only move in chess where two pieces move at once',
+    },
+    intro: {
+      uk: 'Коли шлях між твоїм Королем (e1) і Турою (h1) вільний і обидві фігури ще не ходили, ти можеш зробити РОКІРОВКУ: пересунь Короля на 2 клітинки вправо (на g1), і Тура сама перестрибне через нього на f1! Так Король опиняється за стіною пішаків, а Тура виходить у гру.',
+      cs: 'Když je cesta mezi tvým Králem (e1) a Věží (h1) volná a ani jedna figura ještě netáhla, můžeš udělat ROŠÁDU: posuň Krále o 2 pole doprava (na g1) a Věž ho sama přeskočí na f1! Král se schová za pěšce a Věž se zapojí do hry.',
+      en: 'When the path between your King (e1) and Rook (h1) is clear and neither has moved yet, you can CASTLE: move your King 2 squares right to g1, and your Rook automatically leaps over to f1! Your King tucks behind pawns while your Rook joins the fight.',
+    },
+    fen: 'r3k2r/ppp2ppp/2n2n2/3pp3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5',
+    focusSquare: 'e1',
+    steps: [
+      {
+        acceptedMoves: ['e1g1'],
+        prompt: {
+          uk: 'Натисни на свого Короля (e1) і пересунь його на 2 клітинки праворуч (g1), щоб зробити коротку рокіровку!',
+          cs: 'Klepni na svého Krále (e1) a přesuň ho o 2 pole doprava (na g1) — udělej malou rošádu!',
+          en: 'Tap your King (e1) and move it 2 squares right to g1 to castle kingside!',
+        },
+        hint1: {
+          uk: 'Шлях між Королем (e1) і правою Турою (h1) повністю вільний. Натисни на Короля і подивись на клітинку g1.',
+          cs: 'Cesta mezi Králem (e1) a pravou Věží (h1) je volná. Klepni na Krále a podívej se na pole g1.',
+          en: 'The squares between your King (e1) and right Rook (h1) are empty. Tap your King and look at g1.',
+        },
+        hintPiece: 'e1',
+        hintArrow: { from: 'e1', to: 'g1' },
+        hint3: {
+          uk: 'Пересунь Короля з e1 на g1 — Тура з h1 автоматично перестрибне на f1!',
+          cs: 'Přesuň Krále z e1 na g1 — Věž z h1 automaticky přeskočí na f1!',
+          en: 'Move your King from e1 to g1 — the h1 Rook will automatically jump to f1!',
+        },
+        highlights: [
+          { square: 'e1', tone: 'gold' },
+          { square: 'g1', tone: 'goal' },
+        ],
+        wrongMoveFeedback: {
+          uk: 'Спробуй саме рокіровку: натисни на Короля (e1) і клікни на клітинку g1 через одну клітинку вправо!',
+          cs: 'Zkus právě rošádu: klepni na Krále (e1) a pak o dvě pole doprava na g1!',
+          en: 'Try castling! Tap your King on e1, then tap two squares to the right on g1.',
+        },
+        successFeedback: {
+          uk: 'Магія! Ти щойно зробила рокіровку — Король у фортеці, а Тура вже готова атакувати центр.',
+          cs: 'Kouzlo! Právě jsi udělala rošádu — Král je v pevnosti a Věž je připravena do boje.',
+          en: 'Magic! You just castled — your King is tucked safely away and your Rook is ready for action.',
+        },
+      },
+    ],
+    completionSummary: {
+      uk: 'Тепер рокіровка ніколи не здивує тебе в реальній грі. Далі — найприємніший момент у шахах: перетворення пішака!',
+      cs: 'Teď tě rošáda v žádné partii nepřekvapí. Další lekce: nejradostnější okamžik v šachu — proměna pěšce!',
+      en: 'Now castling will never surprise you in a real game. Next: the most thrilling moment in chess — Pawn Promotion!',
+    },
+  },
+
+  {
+    id: 'pawn-promotion',
+    stage: 'tactics',
+    number: 15,
+    title: {
+      uk: 'Перетворення пішака на Ферзя!',
+      cs: 'Proměna pěšce v Dámu!',
+      en: 'Pawn Promotion to a Queen!',
+    },
+    subtitle: {
+      uk: 'Дійди пішаком до останнього ряду — і отримай нового Ферзя',
+      cs: 'Dojdi pěšcem až na poslední řadu a získej novou křišťálovou Dámu',
+      en: 'Reach the far edge of the board to crown a brand-new Queen',
+    },
+    intro: {
+      uk: 'Маленький пішак має неймовірну мрію: якщо він дійде до протилежного краю дошки (8-го ряду), він миттєво перетворюється на найсильнішу фігуру — нового кришталевого Ферзя! І зараз це ще й одразу поставить МАТ!',
+      cs: 'Malý pěšec má velký sen: jakmile dojde až na opačný konec šachovnice (8. řadu), okamžitě se promění v nejsilnější figuru — novou křišťálovou Dámu! A tady tím navíc rovnou dáš MAT!',
+      en: 'Every humble Pawn carries a crown in its pocket: reach the far edge of the board (the 8th rank) and it transforms into a brand-new Crystal Queen! Here, promoting delivers instant CHECKMATE!',
+    },
+    fen: '7k/1P6/6K1/8/8/8/8/8 w - - 0 1',
+    focusSquare: 'b7',
+    steps: [
+      {
+        acceptedMoves: ['b7b8'],
+        prompt: {
+          uk: 'Зроби останній крок білим пішаком (b7 → b8), перетвори його на кришталевого Ферзя і постав МАТ!',
+          cs: 'Udělej poslední krok bílým pěšcem (b7 → b8), proměň ho v křišťálovou Dámu a dej MAT!',
+          en: 'Push your white Pawn to the last rank (b7 → b8) to promote into a Queen and deliver CHECKMATE!',
+        },
+        hint1: {
+          uk: 'Твій пішак стоїть на b7 — за один крок від 8-го ряду. Просто зроби цей крок вперед!',
+          cs: 'Tvůj pěšec stojí na b7 — jediný krok od 8. řady. Posuň ho vpřed!',
+          en: 'Your pawn stands on b7, just one step from the 8th rank. Push it forward!',
+        },
+        hintPiece: 'b7',
+        hintArrow: { from: 'b7', to: 'b8' },
+        hint3: {
+          uk: 'Пересунь пішака з b7 на b8 — він стане Ферзем і оголосить МАТ по 8-й лінії!',
+          cs: 'Posuň pěšce z b7 na b8 — promění se v Dámu a dá čistý MAT po 8. řadě!',
+          en: 'Move your pawn from b7 to b8 — it crowns into a Queen and delivers back-rank CHECKMATE!',
+        },
+        highlights: [
+          { square: 'b7', tone: 'gold' },
+          { square: 'b8', tone: 'goal' },
+        ],
+        wrongMoveFeedback: {
+          uk: 'Не чіпай Короля — штовхай свого пішака з b7 вперед на b8, щоб отримати Ферзя і мат!',
+          cs: 'Krále nech na místě — posuň pěšce z b7 na b8 pro proměnu v Dámu a mat!',
+          en: 'Leave your King right there — push your Pawn from b7 to b8 for Queen promotion and checkmate!',
+        },
+        successFeedback: {
+          uk: 'ВАУ! Перетворення на Ферзя + МАТ одним ходом! Ніколи не недооцінюй пішаків наприкінці партії.',
+          cs: 'WOW! Proměna v Dámu + MAT jediným tahem! Pěšce v koncovce nikdy nepodceňuj.',
+          en: 'WHOA! Queen promotion + CHECKMATE in a single move! Never underestimate pawns in the endgame.',
+        },
+      },
+    ],
+    completionSummary: {
+      uk: 'Ти освоїла перетворення пішака. Далі — другий головний тактичний прийом після вилки: Зв’язка!',
+      cs: 'Proměnu pěšce máš zvládnutou. Další na řadě: druhá nejdůležitější taktika po vidlici — Vazba!',
+      en: 'You mastered Pawn Promotion! Next: chess’s second most essential tactic after the Fork — The Pin!',
+    },
+  },
+
+  {
+    id: 'the-pin',
+    stage: 'tactics',
+    number: 16,
+    title: {
+      uk: 'Зв’язка — «приклей» фігуру суперника',
+      cs: 'Vazba — znehybni soupeřovu figuru',
+      en: 'The Pin — Freeze an Enemy Piece',
+    },
+    subtitle: {
+      uk: 'Фігура перед Королем не може відійти, бо відкриє шах',
+      cs: 'Figura před Králem nesmí uhnout, jinak by odkryla šach',
+      en: 'A piece shielding its King is legally frozen in place',
+    },
+    intro: {
+      uk: '«Зв’язка» — це коли твій Слон, Тура чи Ферзь атакує чужу фігуру, а прямо за нею стоїть чорний Король. Чужа фігура паралізована: правила ЗАБОРОНЯЮТЬ їй відійти, бо тоді Король опиниться під шахом!',
+      cs: '„Vazba“ vznikne, když tvůj Střelec, Věž nebo Dáma napadne soupeřovu figuru, za kterou stojí černý Král. Napadená figura je paralyzovaná — pravidla jí ZAKAZUJÍ uhnout, protože by odkryla šach!',
+      en: 'A “Pin” happens when your Bishop, Rook, or Queen attacks an enemy piece sitting directly in front of the enemy King. That piece is legally frozen — it CANNOT move without exposing its King to check!',
+    },
+    fen: '6k1/8/4r3/8/8/8/8/5BK1 w - - 0 1',
+    focusSquare: 'f1',
+    steps: [
+      {
+        acceptedMoves: ['f1c4'],
+        replyMove: 'g8f8',
+        prompt: {
+          uk: 'Постав свого білого Слона (f1) на діагональ із чорною Турою (e6) і чорним Королем (g8), щоб намертво зв’язати Туру!',
+          cs: 'Postav svého bílého Střelce (f1) na stejnou diagonálu s černou Věží (e6) a Králem (g8), ať Věž úplně znehybníš!',
+          en: 'Slide your white Bishop (f1) onto the diagonal with Black’s Rook (e6) and King (g8) to pin the Rook!',
+        },
+        hint1: {
+          uk: 'Чорна Тура (e6) і Король (g8) стоять на одній світлій діагоналі. На яку клітинку має стати твій Слон із f1?',
+          cs: 'Černá Věž (e6) a Král (g8) leží na jedné světlé diagonále. Na které pole se musí dostat tvůj Střelec z f1?',
+          en: 'Black’s Rook (e6) and King (g8) sit on the same light diagonal. Which square lets your f1 Bishop join it?',
+        },
+        hintPiece: 'f1',
+        hintArrow: { from: 'f1', to: 'c4' },
+        hint3: {
+          uk: 'Слон з f1 на c4 зв’язує чорну Туру на e6 прямо до Короля на g8!',
+          cs: 'Střelec z f1 na c4 sváže černou Věž na e6 přímo k jejímu Králi na g8!',
+          en: 'Bishop from f1 to c4 pins Black’s Rook on e6 straight against the King on g8!',
+        },
+        highlights: [
+          { square: 'e6', tone: 'threat' },
+          { square: 'g8', tone: 'threat' },
+        ],
+        wrongMoveFeedback: {
+          uk: 'Знайди клітинку c4 — саме з неї Слон бачить і Туру (e6), і Короля (g8) на одній лінії!',
+          cs: 'Najdi pole c4 — přesně odtud Střelec míří přes Věž (e6) až na Krále (g8)!',
+          en: 'Look for c4 — from there your Bishop lines up both the Rook (e6) and the King (g8)!',
+        },
+        successFeedback: {
+          uk: 'Ідеальна зв’язка! Чорна Тура не мала права рухатись, Король утік — тепер забирай Туру безкоштовно!',
+          cs: 'Učebnicová vazba! Černá Věž se nesměla pohnout a Král utekl — teď Věž zadarmo seber!',
+          en: 'Textbook pin! Black’s Rook was legally frozen and the King fled — now capture the free Rook!',
+        },
+      },
+      {
+        acceptedMoves: ['c4e6'],
+        prompt: {
+          uk: 'Забирай чорну Туру на e6 своїм Слоном!',
+          cs: 'Seber černou Věž na e6 svým Střelcem!',
+          en: 'Capture Black’s Rook on e6 with your Bishop!',
+        },
+        hint1: {
+          uk: 'Натисни на Слона (c4) і забери чорну Туру по діагоналі на e6.',
+          cs: 'Klepni na Střelce (c4) a seber černou Věž po diagonále na e6.',
+          en: 'Tap your Bishop on c4 and capture the Rook diagonally on e6.',
+        },
+        hintPiece: 'c4',
+        hintArrow: { from: 'c4', to: 'e6' },
+        hint3: {
+          uk: 'Слон з c4 забирає Туру на e6 — чистий виграш!',
+          cs: 'Střelec z c4 bere Věž na e6 — čistý zisk!',
+          en: 'Bishop c4 → e6 claims the Rook for free!',
+        },
+        highlights: [{ square: 'e6', tone: 'goal' }],
+        wrongMoveFeedback: {
+          uk: 'Забирай чорну Туру на e6 прямо зараз — вона зовсім без захисту!',
+          cs: 'Seber černou Věž na e6 hned teď — je úplně bez obrany!',
+          en: 'Take the undefended black Rook on e6 right now!',
+        },
+        successFeedback: {
+          uk: 'Блискуче! Зв’язка принесла тобі цілу Туру — і вона вже на твоїй лівій кришталевій поличці!',
+          cs: 'Skvělé! Vazba ti vynesla celou Věž — a už sedí na tvé levé křišťálové poličce!',
+          en: 'Brilliant! The pin won you a full Rook — now gleaming on your left crystal tray!',
+        },
+      },
+    ],
+    completionSummary: {
+      uk: 'Зв’язка + Вилка = твоя тактична суперсила. Залишився останній, 17-й урок: як не потрапити на найпопулярнішу пастку в 4 ходи!',
+      cs: 'Vazba + Vidlice jsou tvé taktické superschopnosti. Zbývá poslední 17. lekce: jak se nenechat chytit do slavného šustrmatu!',
+      en: 'Pins + Forks are your tactical superpowers. One final lesson left: how to crush chess’s most infamous 4-move trap!',
+    },
+  },
+
+  {
+    id: 'scholars-mate-defense',
+    stage: 'tactics',
+    number: 17,
+    title: {
+      uk: 'Захист від «Дитячого мату»',
+      cs: 'Jak odrazit slavný Šustrmat',
+      en: 'Defend Against Scholar’s Mate',
+    },
+    subtitle: {
+      uk: 'Пастка в 4 ходи, якою ловлять усіх новачків — ти її розкусиш миттєво',
+      cs: 'Past na 4 tahy, na kterou nachytají každého začátečníka — tebe už ne',
+      en: 'The 4-move trap every beginner faces — and the calm move that ruins it',
+    },
+    intro: {
+      uk: 'Увага! Чорні щойно вискочили Ферзем (h4) і Слоном (c5), і обидві фігури дивляться на твою найслабшу клітинку f2 біля Короля. Якщо ти проігноруєш це — наступним ходом чорний Ферзь поб’є f2 і поставить МАТ! Зупини цю атаку одним спокійним ходом пішака.',
+      cs: 'Pozor! Černý právě vyjel Dámou (h4) a Střelcem (c5) a obě figury míří na tvé nejslabší pole f2 vedle Krále. Když to přehlédneš, dalším tahem přijde D×f2 a MAT! Zastav útok jedním klidným tahem pěšce.',
+      en: 'Alert! Black just rushed out their Queen (h4) and Bishop (c5), both aiming straight at your weakest square f2 next to your King. Ignore it and Qxf2# is instant checkmate! Shut down the whole attack in one calm pawn move.',
+    },
+    fen: 'r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4',
+    steps: [
+      {
+        acceptedMoves: ['g2g3', 'd1e2', 'd1f3'],
+        replyMove: 'h4f6',
+        prompt: {
+          uk: 'Чорний Ферзь на h4 загрожує матом на f2! Перекрий атаку і водночас прожени чорного Ферзя ходом пішака g2 → g3!',
+          cs: 'Černá Dáma na h4 hrozí matem na f2! Zakryj útok a zároveň ji zažeň tahem pěšce g2 → g3!',
+          en: 'Black’s Queen on h4 threatens checkmate on f2! Block the attack and chase the Queen away with g2 → g3!',
+        },
+        hint1: {
+          uk: 'Подивись на пішака g2 праворуч від f2: якщо він зробить 1 крок вперед, він перекриє діагональ Ферзя і нападе на нього!',
+          cs: 'Podívej se na pěšce na g2 vedle f2: krok o 1 pole vpřed přeruší útok na f2 a rovnou napadne černou Dámu!',
+          en: 'Look at your g2 pawn next to f2: stepping 1 square forward blocks the threat on f2 AND attacks Black’s Queen!',
+        },
+        hintPiece: 'g2',
+        hintArrow: { from: 'g2', to: 'g3' },
+        hint3: {
+          uk: 'Посунь пішака g2 → g3! Мат відбито, твій пішак e4 захищений Конем c3, а чорний Ферзь змушений тікати!',
+          cs: 'Posuň pěšce g2 → g3! Mat je zažehnán, tvůj pěšec e4 je krytý Jezdcem na c3 a černá Dáma musí ustoupit!',
+          en: 'Push g2 → g3! Checkmate is blocked, your e4 pawn is guarded by Nc3, and Black’s Queen has to retreat!',
+        },
+        highlights: [
+          { square: 'f2', tone: 'threat' },
+          { square: 'h4', tone: 'threat' },
+          { square: 'g3', tone: 'goal' },
+        ],
+        wrongMoveFeedback: {
+          uk: 'Обережно! Клітинка f2 все ще під загрозою мату від чорного Ферзя (h4). Перекрий лінію ходом пішака g2 → g3!',
+          cs: 'Pozor! Na f2 stále hrozí mat od černé Dámy (h4). Přeruš jí cestu pěšcem g2 → g3!',
+          en: 'Careful! Black still threatens checkmate on f2. Block the Queen and chase her away with g2 → g3!',
+        },
+        successFeedback: {
+          uk: 'ВІТАЮ!! Ти пройшла ВСІ 17 уроків академії DREAMHALL Chess! Тепер тебе не зловити на дешеві пастки — сміливо переходь у «Гра з AI»!',
+          cs: 'GRATULUJU!! Dokončila jsi VŠECH 17 lekcí akademie DREAMHALL Chess! Teď tě levné pasti nezaskočí — hurá na „Hra s AI“!',
+          en: 'CONGRATULATIONS!! You completed ALL 17 lessons of the DREAMHALL Chess Academy! Cheap traps won’t catch you now — time for “Play vs AI”!',
+        },
+      },
+    ],
+    completionSummary: {
+      uk: 'Усі 17 уроків позаду! Ти знаєш усі фігури, рокіровку, перетворення пішака, шах, мат, пат, вилку, зв’язку та захист від дитячого мату. Час грати справжні партії!',
+      cs: 'Všech 17 lekcí je za tebou! Ovládáš všechny figury, rošádu, proměnu pěšce, šach, mat, pat, vidlici, vazbu i obranu proti šustrmatu. Čas hrát skutečné partie!',
+      en: 'All 17 lessons complete! You know every piece, castling, promotion, check, checkmate, stalemate, forks, pins, and Scholar’s Mate defense. Time to play real games!',
     },
   },
 ];
