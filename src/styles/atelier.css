@@ -1,0 +1,660 @@
+:root {
+  --bg-obsidian: #0b0a09;
+  --bg-panel: rgba(20, 18, 16, 0.88);
+  --bg-card: rgba(31, 27, 24, 0.72);
+  --border-subtle: rgba(218, 192, 146, 0.16);
+  --border-gold: rgba(226, 198, 142, 0.45);
+  --gold: #dfc28a;
+  --gold-bright: #f2daaa;
+  --ivory: #f4eee4;
+  --stone: #a99f91;
+  --stone-muted: #766d61;
+  --emerald: #7fd4a8;
+  --coral: #e5836d;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at 38% 35%, #1a1613 0%, #0b0a09 75%);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.atelier-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Top Bar */
+.top-bar {
+  height: 60px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(12, 11, 10, 0.85);
+  backdrop-filter: blur(16px);
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--ivory);
+}
+
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--stone);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mode-tab:hover {
+  color: var(--ivory);
+}
+
+.mode-tab.active {
+  background: linear-gradient(135deg, rgba(223, 194, 138, 0.22), rgba(223, 194, 138, 0.1));
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(223, 194, 138, 0.35);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--stone);
+  border-radius: 999px;
+  height: 34px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.icon-pill:hover {
+  color: var(--ivory);
+  border-color: var(--border-gold);
+}
+
+.icon-pill.active {
+  color: var(--gold-bright);
+  border-color: rgba(223, 194, 138, 0.45);
+  background: rgba(223, 194, 138, 0.1);
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--stone);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: #15120e;
+}
+
+/* Main workspace */
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+.stage-viewport {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  height: 100%;
+}
+
+.canvas-mount {
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle floating camera controls on canvas */
+.camera-dock {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(14, 12, 11, 0.78);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  z-index: 10;
+}
+
+.cam-btn {
+  border: none;
+  background: transparent;
+  color: var(--stone);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cam-btn:hover {
+  color: var(--ivory);
+}
+
+.cam-btn.active {
+  background: rgba(223, 194, 138, 0.18);
+  color: var(--gold-bright);
+}
+
+/* Subtle cinema title overlay when in Showcase full-bleed mode */
+.cinema-badge {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.cinema-badge h2 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ivory);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+
+.cinema-badge h2 em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.cinema-badge p {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.restore-ui-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 15;
+}
+
+/* Right Coach Panel */
+.coach-panel {
+  width: 396px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 12;
+}
+
+.panel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(223, 194, 138, 0.22);
+  border-radius: 99px;
+}
+
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.lesson-title {
+  font-family: var(--font-serif);
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--ivory);
+}
+
+.lesson-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold);
+  margin-top: -8px;
+}
+
+.lesson-intro {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--stone);
+}
+
+/* Progress bar */
+.progress-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* Coach cards */
+.coach-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coach-card.tone-success {
+  border-color: rgba(127, 212, 168, 0.48);
+  background: rgba(24, 42, 34, 0.65);
+}
+
+.coach-card.tone-warn {
+  border-color: rgba(229, 131, 109, 0.48);
+  background: rgba(48, 25, 22, 0.65);
+}
+
+.coach-card.tone-hint {
+  border-color: rgba(223, 194, 138, 0.45);
+  background: rgba(45, 37, 24, 0.62);
+}
+
+.coach-card-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coach-card.tone-success .coach-card-label {
+  color: var(--emerald);
+}
+
+.coach-card.tone-warn .coach-card-label {
+  color: var(--coral);
+}
+
+.coach-card p {
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ivory);
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+  flex: 1;
+  min-width: 110px;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--border-gold);
+  background: rgba(223, 194, 138, 0.12);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #e2c58d, #c5a163);
+  color: #16120d;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f0d7a4, #d4b172);
+  color: #120e0a;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--stone);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ivory);
+}
+
+/* Lesson selector drawer */
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stage-heading {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 10px;
+  margin-bottom: 2px;
+}
+
+.lesson-item {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ivory);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.16s ease;
+}
+
+.lesson-item:hover {
+  border-color: var(--border-gold);
+}
+
+.lesson-item.active {
+  background: rgba(223, 194, 138, 0.14);
+  border-color: var(--gold);
+}
+
+.lesson-item-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lesson-item-num {
+  font-size: 11px;
+  color: var(--stone);
+  margin-right: 6px;
+}
+
+/* Difficulty pills */
+.diff-group {
+  display: flex;
+  gap: 6px;
+}
+
+.diff-pill {
+  flex: 1;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--stone);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.diff-pill.active {
+  background: rgba(223, 194, 138, 0.16);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+/* Captured trophies summary card */
+.captured-panel {
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.captured-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.captured-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  flex-shrink: 0;
+}
+
+.captured-pieces {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.captured-glyph {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ivory);
+}
+
+.captured-empty {
+  font-size: 11.5px;
+  color: var(--stone-muted);
+  font-style: italic;
+}
+
+.adv-badge {
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(223, 194, 138, 0.18);
+  border: 1px solid rgba(223, 194, 138, 0.4);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Move history strip */
+.move-history {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-height: 118px;
+  overflow-y: auto;
+  font-size: 12.5px;
+  color: var(--stone);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.move-chip {
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.move-num {
+  color: var(--stone-muted);
+  margin-right: 4px;
+}
+
+/* Panel footer */
+.panel-footer {
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(14, 12, 11, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: rgba(26, 23, 19, 0.95);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  z-index: 50;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    flex-direction: column;
+  }
+  .stage-viewport {
+    height: 55%;
+  }
+  .coach-panel {
+    width: 100%;
+    height: 45%;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .brand-sub {
+    display: none;
+  }
+}

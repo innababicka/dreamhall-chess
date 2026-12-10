@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Private local workspace notes & media (kept out of public open-source repo)
+context/
+PLAN.md
+media/
